@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>韓國五天四夜・難忘的暑假家庭之旅 | 旅遊手札</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts 繁體中文思源宋體與思源黑體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            paper: '#FFFFFF',
+            ink: '#2C2A29',
+            muted: '#6E6A66',
+            seoulBlue: '#5B8FB9',
+            seoulBlueLight: '#EBF3FA',
+            coralPink: '#E87A7A',
+            coralPinkLight: '#FDF0F0',
+            warmSand: '#EFE9DF',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 手札紙張細膩質感與平滑捲動 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(#E5DEC9 0.85px, transparent 0.85px);
+      background-size: 24px 24px;
+      color: #2C2A29;
+    }
+
+    /* 手札膠帶裝飾效果 */
+    .washi-tape {
+      position: relative;
+    }
+    .washi-tape::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 96px;
+      height: 22px;
+      background-color: rgba(232, 122, 122, 0.28);
+      border-left: 1px dashed rgba(232, 122, 122, 0.45);
+      border-right: 1px dashed rgba(232, 122, 122, 0.45);
+      pointer-events: none;
+    }
+
+    .washi-tape-blue::before {
+      background-color: rgba(91, 143, 185, 0.28);
+      border-left: 1px dashed rgba(91, 143, 185, 0.45);
+      border-right: 1px dashed rgba(91, 143, 185, 0.45);
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    /* 卡片懸停微幅上浮 */
+    .journal-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .journal-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(44, 42, 41, 0.12);
+    }
+
+    /* 愛心彈跳動畫 */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart {
+      animation: heartPop 0.35s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-coralPink/20 selection:text-ink">
+
+  <!-- 頂部浮動提示訊息（取代 alert） -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-ink text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+      <span id="toastIcon">✨</span>
+      <span id="toastText">提示訊息</span>
+    </div>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <nav class="sticky top-0 z-40 bg-cream/85 backdrop-blur-md border-b border-warmSand">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <a href="#top" class="font-serif font-bold text-base sm:text-lg text-ink flex items-center gap-2">
+        <span class="text-xl">🇰🇷</span>
+        <span>SEOUL SUMMER DIARY</span>
+      </a>
+      <div class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm font-medium text-muted">
+        <a href="#chapters" class="hover:text-seoulBlue transition">遊記篇章</a>
+        <a href="#food-wall" class="hover:text-coralPink transition">美食記憶牆</a>
+        <a href="#korean-class" class="hover:text-seoulBlue transition">韓文小教室</a>
+        <a href="#guestbook" class="hover:text-coralPink transition">回憶便條</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== 1. Hero 橫幅區 ==================== -->
+  <header id="top" class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="relative rounded-3xl bg-gradient-to-br from-seoulBlueLight via-paper to-coralPinkLight border border-white shadow-xl p-7 sm:p-12 text-center overflow-hidden">
+        
+        <!-- 裝飾性韓系幾何插畫圓環與SVG -->
+        <svg class="absolute -top-12 -left-12 w-44 h-44 text-seoulBlue/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="100" cy="100" r="85" />
+        </svg>
+        <svg class="absolute -bottom-16 -right-12 w-56 h-56 text-coralPink/15 pointer-events-none" viewBox="0 0 200 200" fill="currentColor">
+          <circle cx="100" cy="100" r="95" />
+        </svg>
+
+        <!-- 機票風格頂部資訊標籤 -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-paper/90 border border-warmSand shadow-sm text-xs sm:text-sm font-medium text-muted mb-5">
+          <span>✈️ 5 DAYS 4 NIGHTS</span>
+          <span class="text-warmSand">|</span>
+          <span class="text-seoulBlue font-bold">SUMMER FAMILY TRIP</span>
+        </div>
+
+        <!-- 主標題 -->
+        <h1 class="font-serif text-3xl sm:text-5xl font-black text-ink tracking-tight leading-snug mb-4">
+          韓國五天四夜<br class="sm:hidden" />・難忘的暑假家庭之旅
+        </h1>
+
+        <!-- 副標題 -->
+        <p class="max-w-2xl mx-auto text-sm sm:text-lg text-muted leading-relaxed mb-7">
+          第一次踏上韓國的土地，與最愛的家人並肩走過熱鬧街頭、品嚐道地美食，<br class="hidden sm:inline" />
+          把每一步的汗水與驚喜，收藏成這個夏天最珍貴的共同回憶。
+        </p>
+
+        <!-- 旅程標籤 -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full bg-seoulBlue/12 text-seoulBlue text-xs sm:text-sm font-bold border border-seoulBlue/25">
+            ✨ 第一次韓國行
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-coralPink/12 text-coralPink text-xs sm:text-sm font-bold border border-coralPink/25">
+            👨‍👩‍👧‍👦 家庭旅遊
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-amber-500/12 text-amber-700 text-xs sm:text-sm font-bold border border-amber-500/25">
+            🍖 美食與文化體驗
+          </span>
+          <span class="px-3.5 py-1.5 rounded-full bg-emerald-500/12 text-emerald-700 text-xs sm:text-sm font-bold border border-emerald-500/25">
+            🚇 首爾地鐵漫遊
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 space-y-16 pb-20">
+
+    <!-- ==================== 2. 完整遊記篇章區塊 ==================== -->
+    <section id="chapters" class="scroll-mt-20">
+      <!-- 區塊標題與閱讀模式切換器 -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-widest uppercase text-seoulBlue block mb-1">TRAVEL JOURNAL CHAPTERS</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">📖 旅遊手札・四日篇章紀錄</h2>
+        </div>
+
+        <!-- 模式切換按鈕 -->
+        <div class="inline-flex p-1 rounded-2xl bg-warmSand/80 border border-warmSand self-start sm:self-auto" role="group">
+          <button type="button" id="btnCardMode" onclick="switchReadingMode('card')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-paper text-ink shadow-sm transition cursor-pointer">
+            🗂️ 手札卡片模式
+          </button>
+          <button type="button" id="btnFullTextMode" onclick="switchReadingMode('full')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition cursor-pointer">
+            📄 閱讀完整原文模式
+          </button>
+        </div>
+      </div>
+
+      <!-- 模式 A：手札卡片模式（預設顯示，包含四段完整原文 + 重點引言卡片） -->
+      <div id="cardModeView" class="space-y-8">
+        
+        <!-- 章節 01 -->
+        <article class="journal-card washi-tape bg-paper rounded-3xl p-6 sm:p-8 border border-warmSand shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-seoulBlueLight text-seoulBlue font-serif font-black flex items-center justify-center text-base">
+                01
+              </span>
+              <div>
+                <span class="text-xs font-bold text-seoulBlue tracking-wider">CHAPTER 01</span>
+                <h3 class="font-serif text-xl font-bold text-ink">出發前的期待</h3>
+              </div>
+            </div>
+            <span class="text-2xl">🛫</span>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink/90 leading-loose mb-5">
+            今年暑假，我和家人一起到韓國旅遊五天四夜，這是一趟讓我非常難忘的旅行。出發前，我既期待又興奮，因為這是我第一次到韓國，可以親眼看看當地的風景和生活，也可以體驗不同國家的文化。
+          </p>
+
+          <div class="rounded-2xl bg-seoulBlueLight/70 border-l-4 border-seoulBlue px-4 py-3 text-xs sm:text-sm text-seoulBlue font-medium flex items-center gap-2.5">
+            <span>💭</span>
+            <span>手札心情：「第一次踏出國門前往韓國，既期待又興奮的心情在出發前就已經滿溢出來！」</span>
+          </div>
+        </article>
+
+        <!-- 章節 02 -->
+        <article class="journal-card washi-tape washi-tape-blue bg-paper rounded-3xl p-6 sm:p-8 border border-warmSand shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-coralPinkLight text-coralPink font-serif font-black flex items-center justify-center text-base">
+                02
+              </span>
+              <div>
+                <span class="text-xs font-bold text-coralPink tracking-wider">CHAPTER 02</span>
+                <h3 class="font-serif text-xl font-bold text-ink">韓國美食與熱鬧街景</h3>
+              </div>
+            </div>
+            <span class="text-2xl">🏙️</span>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink/90 leading-loose mb-5">
+            旅途中，我們去了很多有趣的地方，也品嚐了許多韓國美食，像是韓式烤肉、炸雞、辣炒年糕、泡菜和韓國冰淇淋等，每一樣都讓我印象深刻。除了吃美食，我們也逛了許多商店和景點，買了一些特色紀念品。我最喜歡的是欣賞韓國的街景，走在熱鬧的街道上，看著來來往往的人群，感覺和台灣有很不一樣的氣氛。
+          </p>
+
+          <div class="rounded-2xl bg-coralPinkLight/75 border-l-4 border-coralPink px-4 py-3 text-xs sm:text-sm text-coralPink font-medium flex items-center gap-2.5">
+            <span>🛍️</span>
+            <span>旅遊亮點：五花八門的道地韓食，還有充滿異國氛圍、熱鬧非凡的韓國街頭！</span>
+          </div>
+        </article>
+
+        <!-- 章節 03 -->
+        <article class="journal-card washi-tape bg-paper rounded-3xl p-6 sm:p-8 border border-warmSand shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-seoulBlueLight text-seoulBlue font-serif font-black flex items-center justify-center text-base">
+                03
+              </span>
+              <div>
+                <span class="text-xs font-bold text-seoulBlue tracking-wider">CHAPTER 03</span>
+                <h3 class="font-serif text-xl font-bold text-ink">便利地鐵與韓文初體驗</h3>
+              </div>
+            </div>
+            <span class="text-2xl">🚇</span>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink/90 leading-loose mb-5">
+            這次旅行中，我也發現韓國的交通非常方便，搭乘地鐵就能到達許多景點。雖然每天都走了很多路，有時候腳很酸、身體也很疲累，但是看到漂亮的風景和有趣的東西，就覺得一切都很值得。我也學會了一些簡單的韓文，例如「你好」和「謝謝」，讓我覺得非常有趣。
+          </p>
+
+          <div class="rounded-2xl bg-seoulBlueLight/70 border-l-4 border-seoulBlue px-4 py-3 text-xs sm:text-sm text-seoulBlue font-medium flex items-center gap-2.5">
+            <span>👟</span>
+            <span>旅行體悟：即使走到雙腳發酸，只要看見眼前的美景與新鮮事物，一切都變得無比值得。</span>
+          </div>
+        </article>
+
+        <!-- 章節 04 -->
+        <article class="journal-card washi-tape washi-tape-blue bg-paper rounded-3xl p-6 sm:p-8 border border-warmSand shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-2xl bg-coralPinkLight text-coralPink font-serif font-black flex items-center justify-center text-base">
+                04
+              </span>
+              <div>
+                <span class="text-xs font-bold text-coralPink tracking-wider">CHAPTER 04</span>
+                <h3 class="font-serif text-xl font-bold text-ink">珍貴的家人回憶</h3>
+              </div>
+            </div>
+            <span class="text-2xl">💝</span>
+          </div>
+
+          <p class="text-base sm:text-lg text-ink/90 leading-loose mb-5">
+            五天四夜的旅程雖然很短，但每天都有新的體驗，也讓我更加了解韓國的文化。最珍貴的是能和家人一起旅行，留下許多共同的回憶。這次韓國之旅不僅讓我放鬆心情，也讓我開了眼界，更期待下一次的旅行。希望未來還有機會再次來到韓國，探索更多不同的地方！
+          </p>
+
+          <div class="rounded-2xl bg-coralPinkLight/75 border-l-4 border-coralPink px-4 py-3 text-xs sm:text-sm text-coralPink font-medium flex items-center gap-2.5">
+            <span>🌟</span>
+            <span>最美收穫：風景會隨著時間淡去，但與家人同行的歡笑與共同回憶永遠閃閃發亮。</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 模式 B：閱讀完整原文模式（純淨信紙排版） -->
+      <div id="fullTextModeView" class="hidden bg-paper rounded-3xl p-7 sm:p-12 border border-warmSand shadow-sm">
+        <div class="border-b border-warmSand pb-5 mb-7 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-coralPink tracking-widest uppercase">FULL ESSAY VIEW</span>
+            <h3 class="font-serif text-2xl font-bold text-ink mt-1">韓國五天四夜旅遊記</h3>
+          </div>
+          <span class="text-3xl">✍️</span>
+        </div>
+
+        <div class="space-y-6 text-base sm:text-lg text-ink leading-[2.1] tracking-wide font-normal">
+          <p class="indent-8">
+            今年暑假，我和家人一起到韓國旅遊五天四夜，這是一趟讓我非常難忘的旅行。出發前，我既期待又興奮，因為這是我第一次到韓國，可以親眼看看當地的風景和生活，也可以體驗不同國家的文化。
+          </p>
+          <p class="indent-8">
+            旅途中，我們去了很多有趣的地方，也品嚐了許多韓國美食，像是韓式烤肉、炸雞、辣炒年糕、泡菜和韓國冰淇淋等，每一樣都讓我印象深刻。除了吃美食，我們也逛了許多商店和景點，買了一些特色紀念品。我最喜歡的是欣賞韓國的街景，走在熱鬧的街道上，看著來來往往的人群，感覺和台灣有很不一樣的氣氛。
+          </p>
+          <p class="indent-8">
+            這次旅行中，我也發現韓國的交通非常方便，搭乘地鐵就能到達許多景點。雖然每天都走了很多路，有時候腳很酸、身體也很疲累，但是看到漂亮的風景和有趣的東西，就覺得一切都很值得。我也學會了一些簡單的韓文，例如「你好」和「謝謝」，讓我覺得非常有趣。
+          </p>
+          <p class="indent-8">
+            五天四夜的旅程雖然很短，但每天都有新的體驗，也讓我更加了解韓國的文化。最珍貴的是能和家人一起旅行，留下許多共同的回憶。這次韓國之旅不僅讓我放鬆心情，也讓我開了眼界，更期待下一次的旅行。希望未來還有機會再次來到韓國，探索更多不同的地方！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 互動亮點一：韓國美食記憶牆 ==================== -->
+    <section id="food-wall" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-bold tracking-widest uppercase text-coralPink block mb-1">KOREAN FOOD MEMORIES</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">🍽️ 韓國美食記憶牆</h2>
+        <p class="text-sm text-muted mt-1">點擊下方遊記中提到的美食卡片，展開美味回憶並幫最喜歡的料理按個愛心吧！</p>
+      </div>
+
+      <div id="foodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 由 JavaScript 動態渲染五道美食互動卡片 -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. 互動亮點二：韓文小教室互動發音卡 ==================== -->
+    <section id="korean-class" class="scroll-mt-20">
+      <div class="mb-6">
+        <span class="text-xs font-bold tracking-widest uppercase text-seoulBlue block mb-1">MINI KOREAN PHRASEBOOK</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">🗣️ 旅途中的韓文小教室</h2>
+        <p class="text-sm text-muted mt-1">重溫旅途中學會的兩句實用韓文，點擊「聽發音」按鈕就能聽到韓語語音朗讀喔！</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- 韓文卡片 1：你好 -->
+        <div class="journal-card bg-gradient-to-br from-paper to-seoulBlueLight/60 rounded-3xl p-6 border border-seoulBlue/25 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-seoulBlue/15 text-seoulBlue text-xs font-bold">打招呼必備</span>
+              <span class="text-2xl">👋</span>
+            </div>
+            <div class="text-sm text-muted font-medium">中文意思</div>
+            <div class="text-2xl font-serif font-bold text-ink mb-3">你好</div>
+
+            <div class="p-4 rounded-2xl bg-paper/90 border border-warmSand mb-4">
+              <div class="text-2xl sm:text-3xl font-bold text-seoulBlue tracking-wide mb-1">안녕하세요</div>
+              <div class="text-xs sm:text-sm text-muted font-mono">An-nyeong-ha-se-yo（安妞哈賽呦）</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="speakKorean('안녕하세요', '你好')"
+            class="w-full py-3 px-4 rounded-2xl bg-seoulBlue hover:bg-seoulBlue/90 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>🔊</span>
+            <span>點擊聆聽韓語發音</span>
+          </button>
+        </div>
+
+        <!-- 韓文卡片 2：謝謝 -->
+        <div class="journal-card bg-gradient-to-br from-paper to-coralPinkLight/60 rounded-3xl p-6 border border-coralPink/25 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-coralPink/15 text-coralPink text-xs font-bold">表達感謝必備</span>
+              <span class="text-2xl">🙏</span>
+            </div>
+            <div class="text-sm text-muted font-medium">中文意思</div>
+            <div class="text-2xl font-serif font-bold text-ink mb-3">謝謝</div>
+
+            <div class="p-4 rounded-2xl bg-paper/90 border border-warmSand mb-4">
+              <div class="text-2xl sm:text-3xl font-bold text-coralPink tracking-wide mb-1">감사합니다</div>
+              <div class="text-xs sm:text-sm text-muted font-mono">Gam-sa-ham-ni-da（康撒哈咪搭）</div>
+            </div>
+          </div>
+
+          <button type="button" onclick="speakKorean('감사합니다', '謝謝')"
+            class="w-full py-3 px-4 rounded-2xl bg-coralPink hover:bg-coralPink/90 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition cursor-pointer">
+            <span>🔊</span>
+            <span>點擊聆聽韓語發音</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 互動亮點三：旅遊心情與回憶便條牆 ==================== -->
+    <section id="guestbook" class="scroll-mt-20">
+      <div class="bg-paper rounded-3xl p-6 sm:p-8 border border-warmSand shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <span class="text-xs font-bold tracking-widest uppercase text-coralPink block mb-1">TRAVEL MEMORY NOTES</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">📌 旅遊心情與回憶小便條</h2>
+            <p class="text-sm text-muted mt-1">想補充這趟韓國之旅去過的景點（如明洞、景福宮），或寫下你的旅遊感想嗎？貼一張小便條吧！</p>
+          </div>
+        </div>
+
+        <!-- 新增便條表單 -->
+        <form onsubmit="addMemoryNote(event)" class="bg-cream/80 rounded-2xl p-4 sm:p-5 border border-warmSand mb-6 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="noteTagInput" class="block text-xs font-bold text-muted mb-1">🏷️ 便條主題 / 補充地名</label>
+              <input id="noteTagInput" type="text" maxlength="16" placeholder="例如：明洞逛街、下一次旅行"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-warmSand text-sm focus:outline-none focus:border-seoulBlue" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="noteContentInput" class="block text-xs font-bold text-muted mb-1">✏️ 寫下心得或小補充</label>
+              <input id="noteContentInput" type="text" maxlength="120" required placeholder="例如：在熱鬧的街道買了可愛紀念品，跟家人一起散步超開心！"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-warmSand text-sm focus:outline-none focus:border-seoulBlue" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <!-- 心情選擇 -->
+            <div class="flex items-center gap-2 text-xs font-medium text-muted">
+              <span>心情貼紙：</span>
+              <label class="cursor-pointer">
+                <input type="radio" name="noteMood" value="🥰 超開心" checked class="sr-only peer" />
+                <span class="px-2.5 py-1 rounded-lg bg-paper border border-warmSand peer-checked:border-coralPink peer-checked:bg-coralPinkLight peer-checked:text-coralPink font-bold transition inline-block">🥰 超開心</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="noteMood" value="🤤 好美味" class="sr-only peer" />
+                <span class="px-2.5 py-1 rounded-lg bg-paper border border-warmSand peer-checked:border-amber-500 peer-checked:bg-amber-50 peer-checked:text-amber-700 font-bold transition inline-block">🤤 好美味</span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="noteMood" value="✨ 還想再去" class="sr-only peer" />
+                <span class="px-2.5 py-1 rounded-lg bg-paper border border-warmSand peer-checked:border-seoulBlue peer-checked:bg-seoulBlueLight peer-checked:text-seoulBlue font-bold transition inline-block">✨ 還想再去</span>
+              </label>
+            </div>
+
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-ink hover:bg-ink/85 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+              ➕ 貼上回憶便條
+            </button>
+          </div>
+        </form>
+
+        <!-- 便條展示區 -->
+        <div id="notesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- 預設兩張示範便條 + 使用者新增便條 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-warmSand bg-paper/60 py-8 px-4 text-center text-xs sm:text-sm text-muted">
+    <p class="font-serif font-bold text-ink mb-1">🇰🇷 韓國五天四夜・暑假家庭旅遊手札</p>
+    <p>「這次韓國之旅不僅讓我放鬆心情，也讓我開了眼界，更期待下一次的旅行。」</p>
+  </footer>
+
+  <script>
+    /**
+     * 提示訊息橫幅（避免使用 alert）
+     */
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+
+      banner.classList.remove('hidden');
+      // 觸發過渡動畫
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 2600);
+    }
+
+    /**
+     * 1. 遊記閱讀模式切換：手札卡片模式 vs 閱讀完整原文模式
+     */
+    function switchReadingMode(mode) {
+      const cardView = document.getElementById('cardModeView');
+      const fullView = document.getElementById('fullTextModeView');
+      const btnCard = document.getElementById('btnCardMode');
+      const btnFull = document.getElementById('btnFullTextMode');
+
+      if (mode === 'card') {
+        cardView.classList.remove('hidden');
+        fullView.classList.add('hidden');
+        btnCard.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-paper text-ink shadow-sm transition cursor-pointer';
+        btnFull.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition cursor-pointer';
+      } else {
+        cardView.classList.add('hidden');
+        fullView.classList.remove('hidden');
+        btnFull.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-paper text-ink shadow-sm transition cursor-pointer';
+        btnCard.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition cursor-pointer';
+      }
+    }
+
+    /**
+     * 2. 韓國美食記憶牆資料與互動渲染
+     */
+    const foodItems = [
+      {
+        id: 'bbq',
+        emoji: '🥩',
+        name: '韓式烤肉',
+        korean: '삼겹살 / 불고기',
+        tag: '人氣必吃',
+        note: '厚實肉片在烤盤上滋滋作響，搭配生菜與蒜片一起入口，與家人圍坐分享最溫暖！',
+        likes: 12,
+        liked: false,
+        expanded: false
+      },
+      {
+        id: 'chicken',
+        emoji: '🍗',
+        name: '韓式炸雞',
+        korean: '한국 치킨',
+        tag: '酥脆多汁',
+        note: '金黃酥脆的外皮裹上甜辣醬汁，走了一整天路後來上一份，瞬間恢復滿滿元氣。',
+        likes: 15,
+        liked: false,
+        expanded: false
+      },
+      {
+        id: 'tteokbokki',
+        emoji: '🍢',
+        name: '辣炒年糕',
+        korean: '떡볶이',
+        tag: '街頭靈魂',
+        note: 'Q彈有嚼勁的年糕吸滿濃郁紅通通的韓式辣醬，熱騰騰地在街邊享用最有當地氣氛！',
+        likes: 9,
+        liked: false,
+        expanded: false
+      },
+      {
+        id: 'kimchi',
+        emoji: '🥬',
+        name: '道地泡菜',
+        korean: '김치',
+        tag: '經典靈魂',
+        note: '酸辣爽脆、開胃解膩，幾乎每餐都會出現的韓國國民小菜，讓人真正感受到韓國飲食文化。',
+        likes: 8,
+        liked: false,
+        expanded: false
+      },
+      {
+        id: 'icecream',
+        emoji: '🍦',
+        name: '韓國冰淇淋',
+        korean: '아이스크림',
+        tag: '消暑甜點',
+        note: '暑假逛街走累時的清涼救星！香濃滑順的口感，為炎熱的夏日街頭漫步畫下甜蜜句點。',
+        likes: 11,
+        liked: false,
+        expanded: false
+      }
+    ];
+
+    function renderFoodWall() {
+      const grid = document.getElementById('foodGrid');
+      grid.innerHTML = '';
+
+      foodItems.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'journal-card bg-paper rounded-3xl p-5 border border-warmSand shadow-sm flex flex-col justify-between cursor-pointer';
+        card.onclick = () => toggleFoodDetail(index);
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between mb-3">
+              <div class="w-14 h-14 rounded-2xl bg-cream border border-warmSand flex items-center justify-center text-3xl">
+                ${item.emoji}
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-coralPinkLight text-coralPink text-xs font-bold">
+                ${item.tag}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-lg font-bold text-ink">${item.name}</h3>
+            <p class="text-xs text-muted font-medium mb-3">${item.korean}</p>
+
+            <div class="${item.expanded ? 'block' : 'hidden'} text-sm text-ink/85 bg-cream/90 rounded-2xl p-3.5 border border-warmSand leading-relaxed mb-3">
+              ${item.note}
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-warmSand/70 flex items-center justify-between text-xs">
+            <span class="text-seoulBlue font-bold">
+              ${item.expanded ? '▲ 收合心得' : '▼ 點擊看品味心得'}
+            </span>
+            <button type="button" onclick="likeFood(event, ${index})"
+              class="px-3 py-1.5 rounded-full ${item.liked ? 'bg-coralPink text-white' : 'bg-coralPinkLight text-coralPink hover:bg-coralPink/20'} font-bold flex items-center gap-1 transition cursor-pointer">
+              <span id="heart-${index}">${item.liked ? '❤️' : '🤍'}</span>
+              <span>${item.likes}</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleFoodDetail(index) {
+      foodItems[index].expanded = !foodItems[index].expanded;
+      renderFoodWall();
+    }
+
+    function likeFood(event, index) {
+      event.stopPropagation();
+      const item = foodItems[index];
+      item.liked = !item.liked;
+      item.likes += item.liked ? 1 : -1;
+      renderFoodWall();
+      if (item.liked) {
+        showToast(`你為「${item.name}」送出了一顆愛心！`, item.emoji);
+      }
+    }
+
+    /**
+     * 3. 韓文小教室：使用 Web Speech API 朗讀韓語發音
+     */
+    function speakKorean(koreanText, meaning) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(koreanText);
+        utterance.lang = 'ko-KR';
+        utterance.rate = 0.88;
+        window.speechSynthesis.speak(utterance);
+        showToast(`正在朗讀韓文「${meaning}」：${koreanText}`, '🔊');
+      } else {
+        showToast('您的瀏覽器不支援語音朗讀，請參考下方拼音練習！', '🗣️');
+      }
+    }
+
+    /**
+     * 4. 回憶小便條互動牆
+     */
+    const memoryNotes = [
+      {
+        tag: '家庭時光',
+        mood: '🥰 超開心',
+        content: '第一次和家人一起搭韓國地鐵探險，雖然每天走到腳酸，但大家一起看地圖找路的回憶無價！',
+        bgClass: 'bg-seoulBlueLight/55 border-seoulBlue/25'
+      },
+      {
+        tag: '街景印象',
+        mood: '✨ 還想再去',
+        content: '走在充滿韓文招牌的熱鬧街道上，買了特色紀念品，希望下次暑假還能再來探索更多城市！',
+        bgClass: 'bg-coralPinkLight/55 border-coralPink/25'
+      }
+    ];
+
+    function renderNotes() {
+      const container = document.getElementById('notesContainer');
+      container.innerHTML = '';
+
+      memoryNotes.forEach(note => {
+        const div = document.createElement('div');
+        div.className = `rounded-2xl p-4 border ${note.bgClass} transition`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-paper text-ink text-xs font-bold shadow-2xs">
+              📌 ${escapeHTML(note.tag)}
+            </span>
+            <span class="text-xs font-bold text-muted">${escapeHTML(note.mood)}</span>
+          </div>
+          <p class="text-sm text-ink/90 leading-relaxed">${escapeHTML(note.content)}</p>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function addMemoryNote(event) {
+      event.preventDefault();
+      const tagInput = document.getElementById('noteTagInput');
+      const contentInput = document.getElementById('noteContentInput');
+      const moodRadio = document.querySelector('input[name="noteMood"]:checked');
+
+      const tag = tagInput.value.trim() || '韓國小記';
+      const content = contentInput.value.trim();
+      if (!content) return;
+
+      const styles = [
+        'bg-seoulBlueLight/55 border-seoulBlue/25',
+        'bg-coralPinkLight/55 border-coralPink/25',
+        'bg-amber-50/80 border-amber-200/70'
+      ];
+      const randomStyle = styles[memoryNotes.length % styles.length];
+
+      memoryNotes.unshift({
+        tag,
+        mood: moodRadio ? moodRadio.value : '🥰 超開心',
+        content,
+        bgClass: randomStyle
+      });
+
+      tagInput.value = '';
+      contentInput.value = '';
+      renderNotes();
+      showToast('已成功貼上新的旅遊回憶便條！', '📌');
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    // 頁面載入初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderFoodWall();
+      renderNotes();
+    });
+  </script>
+</body>
+</html>
